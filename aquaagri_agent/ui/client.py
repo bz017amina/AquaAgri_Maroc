@@ -5,11 +5,10 @@ import time
 from dataclasses import dataclass, field
 
 import streamlit as st
+from agent_mcp.agent import root_agent
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
-
-from agent_mcp.agent import root_agent
 
 APP_NAME = "aquaagri"
 USER_ID = "user"

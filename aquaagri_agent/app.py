@@ -7,7 +7,6 @@ load_dotenv()
 
 import pandas as pd
 import streamlit as st
-
 from ui import dashboard, theme
 from ui.client import get_client
 

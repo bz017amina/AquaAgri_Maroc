@@ -1,9 +1,9 @@
-from datetime import datetime, timedelta
 import json
 import os
 import subprocess
 import sys
 import urllib.request
+from datetime import datetime, timedelta
 
 from airflow import DAG
 from airflow.operators.python import PythonOperator
@@ -69,7 +69,7 @@ def run_bronze_to_raw_parser() -> None:
         "--bucket",
         BRONZE_BUCKET,
     ]
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    result = subprocess.run(cmd,check=False, capture_output=True, text=True)
     if result.stdout:
         print(result.stdout)
     if result.stderr:

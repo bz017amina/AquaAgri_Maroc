@@ -143,7 +143,7 @@ def _with_coords(df):
         return df, lat, lon, key
     try:
         dim = load_table("dim_station")
-    except Exception:
+    except Exception: # noqa: BLE001
         return None
     dlat, dlon = _coord_cols(dim)
     if not (dlat and dlon):
@@ -236,7 +236,7 @@ def render() -> None:
     try:
         with st.spinner("Chargement depuis BigQuery"):
             df = load_table(table)
-    except Exception as exc:
+    except Exception as exc: # noqa: BLE001
         st.error(f"Impossible de charger {table} : {exc}")
         return
     if df.empty:

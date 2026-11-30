@@ -1,5 +1,4 @@
 import os
-from typing import Optional
 
 from google.cloud import bigquery
 from mcp.server.mcpserver import MCPServer
