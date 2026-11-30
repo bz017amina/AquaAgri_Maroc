@@ -1,0 +1,45 @@
+# Environnement & Secrets
+.env
+.env.*
+!.env.example
+*credentials*.json
+*service-account*.json
+gcp-*.json
+
+# Python & Conda
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.conda/
+
+# Terraform (GCP)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.bak
+!terraform.tfvars.example
+
+# dbt
+target/
+dbt_packages/
+logs/dbt.log
+
+# Airflow / Composer local
+airflow.db
+airflow.cfg
+webserver_config.py
+logs/
+
+# Streamlit & Logs
+.streamlit/secrets.toml
+*.log
+metrics.jsonl
+
+# Système & IDE (Windows / VS Code)
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store

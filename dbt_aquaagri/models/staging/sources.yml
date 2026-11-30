@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: aquaagri_raw
+    database: aquaagri-maroc-516021
+    schema: aquaagri_raw
+    tables:
+      - name: rainfall_daily
+      - name: river_flow
+      - name: dam_storage
+      - version: 2
+
+sources:
+  - name: aquaagri_raw
+    database: aquaagri-maroc-516021
+    schema: aquaagri_raw
+    tables:
+      - name: rainfall_daily
+      - name: river_flow
+      - name: dam_storage

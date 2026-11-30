@@ -1,0 +1,50 @@
+name: AquaAgri CI/CD
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  ci-lint-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install basic lint & check tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff pytest
+
+      - name: Lint Python code (agent, ui, dags)
+        run: ruff check aquaagri_agent dags
+
+      - name: Verify DAG syntax (import check)
+        run: python -m py_compile dags/*.py aquaagri_agent/*.py aquaagri_agent/agent_mcp/*.py aquaagri_agent/ui/*.py
+
+  cd-deploy-dags:
+    needs: ci-lint-and-check
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Sync DAGs to Cloud Composer GCS bucket
+        run: |
+          gcloud storage rsync --recursive dags/ gs://${{ secrets.COMPOSER_DAGS_BUCKET }}/dags/

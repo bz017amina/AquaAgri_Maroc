@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: dim_station
+    columns:
+      - name: station_key
+        tests: [not_null]
+      - name: measure_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['rainfall', 'river_flow']
+
+  - name: rpt_annual_rainfall
+    columns:
+      - name: station_key
+        tests: [not_null]
+      - name: hydro_year
+        tests: [not_null]
+      - name: annual_rain_mm
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+
+  - name: mart_rainfall_anomaly
+    columns:
+      - name: station_key
+        tests: [not_null]
+      - name: month_date
+        tests: [not_null]
+      - name: rain_mm
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+
+  - name: mart_river_flow_monthly
+    columns:
+      - name: station_key
+        tests: [not_null]
+      - name: month_date
+        tests: [not_null]
+      - name: avg_flow_m3s
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+
+  - name: mart_dam_status
+    columns:
+      - name: barrage_id
+        tests: [not_null]
+      - name: month_date
+        tests: [not_null]
+      - name: min_fill_pct
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "BETWEEN 0 AND 100"
+
+  - name: rpt_dam_latest
+    columns:
+      - name: barrage_id
+        tests: [not_null, unique]
+      - name: last_fill_pct
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "BETWEEN 0 AND 100"

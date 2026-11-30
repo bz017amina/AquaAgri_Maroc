@@ -1,0 +1,29 @@
+project_id: "aquaagri-maroc"
+region: "europe-west9"
+env: "dev"
+
+ckan:
+  api_url: "https://data.gov.ma/data/api/3/action"
+
+storage:
+  bronze_bucket_name: "aquaagri-maroc-bronze-dev-aquaagrimaroc-516021"
+  versioning_enabled: true
+  force_destroy: false
+
+bigquery:
+  datasets:
+    raw: "aquaagri_raw"
+    stg: "aquaagri_stg"
+    marts: "aquaagri_marts"
+
+iam:
+  composer_sa_id: "aquaagri-composer-sa"
+  composer_sa_display_name: "AquaAgri Cloud Composer Worker SA"
+
+composer:
+  name: "aquaagri-composer-dev"
+  environment_size: "ENVIRONMENT_SIZE_SMALL"
+  image_version: "composer-3-airflow-2"
+  pypi_packages:
+    openpyxl: ">=3.1.0"
+    xlrd: ">=2.0.1"
