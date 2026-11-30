@@ -146,7 +146,7 @@ if prompt:
         with st.spinner("Interrogation de BigQuery"):
             try:
                 reply = client.ask(st.session_state.session_id, prompt)
-            except Exception as exc:
+            except Exception as exc: # noqa: BLE001
                 st.error(f"Erreur agent : {exc}")
                 st.stop()
         elapsed = time.perf_counter() - start
